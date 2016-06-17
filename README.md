@@ -83,7 +83,14 @@ protected function run_action() {
 }
 ```
 
-Make sure that you instantiate your asynchronous task once. Do this no earlier than the `'plugins_loaded'` action.
+Make sure that you instantiate your asynchronous task once no earlier than the `'plugins_loaded'` action. For example:
+
+```php
+function jpb_async_task_init() {
+    new JPB_Async_Task();
+}
+add_action( 'plugins_loaded', 'jpb_async_task_init' );
+```
 
 Finally, update the action of any tasks that you wish to move to the asynchronous task.
 
